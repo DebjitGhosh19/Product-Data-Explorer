@@ -10,7 +10,7 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
-*.local
+*. https://product-data-explorer-wrcy.onrender.com
 
 # Editor directories and files
 .vscode/*
