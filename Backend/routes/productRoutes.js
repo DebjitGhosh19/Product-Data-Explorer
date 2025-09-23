@@ -42,7 +42,25 @@ router.get("/products/:catId", async (req, res) => {
     }
 
     // 3️⃣ Scrape fresh products if cache is empty or force=true
+    console.log(`🔄 Scraping fresh products for category: ${catId}, URL: ${catUrl}`);
     const freshProducts = await scrapeProducts(catId, catUrl, page, limit);
+    
+    if (freshProducts.length === 0) {
+      console.log("⚠️ No products scraped, checking if category URL is valid...");
+      return res.json({
+        success: false,
+        message: "No products found. The website structure might have changed or the category URL might be invalid.",
+        source: "scraped",
+        page: Number(page),
+        limit: Number(limit),
+        products: [],
+        debug: {
+          categoryUrl: catUrl,
+          finalUrl: `${catUrl}?page=${page}`,
+          categoryId: catId
+        }
+      });
+    }
 
     return res.json({
       success: true,
